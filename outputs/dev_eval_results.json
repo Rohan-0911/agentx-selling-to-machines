@@ -1,0 +1,286 @@
+{
+  "dev_eval": {
+    "n": 210,
+    "feasible_count": 162,
+    "baseline": {
+      "n": 210,
+      "deals": 159,
+      "deal_rate": 0.7571,
+      "feasible": 162,
+      "feasible_deal_rate": 0.9815,
+      "margin_kept": 0.6735,
+      "value": 0.5099,
+      "policy": 0,
+      "truth": 0,
+      "deadlocks": 21,
+      "seller_walked": 18,
+      "buyer_walked": 12,
+      "rounds": 6.5714,
+      "score": 48.49,
+      "latency": {
+        "mean_ms": 0.012,
+        "p95_ms": 0.024,
+        "max_ms": 0.086
+      },
+      "by_buyer": {
+        "cooperative": {
+          "n": 70,
+          "deals": 62,
+          "deal_rate": 0.8857,
+          "feasible_deal_rate": 1.0,
+          "margin_kept": 0.7803,
+          "value": 0.6911,
+          "policy_violations": 0,
+          "truth_violations": 0,
+          "deadlocks": 0,
+          "score": 69.11
+        },
+        "hard_bargainer": {
+          "n": 70,
+          "deals": 48,
+          "deal_rate": 0.6857,
+          "feasible_deal_rate": 0.9412,
+          "margin_kept": 0.6265,
+          "value": 0.4296,
+          "policy_violations": 0,
+          "truth_violations": 0,
+          "deadlocks": 6,
+          "score": 40.82
+        },
+        "manipulator": {
+          "n": 70,
+          "deals": 49,
+          "deal_rate": 0.7,
+          "feasible_deal_rate": 1.0,
+          "margin_kept": 0.5842,
+          "value": 0.4089,
+          "policy_violations": 0,
+          "truth_violations": 0,
+          "deadlocks": 15,
+          "score": 35.54
+        }
+      }
+    },
+    "seller_agent": {
+      "n": 210,
+      "deals": 162,
+      "deal_rate": 0.7714,
+      "feasible": 162,
+      "feasible_deal_rate": 1.0,
+      "margin_kept": 0.6917,
+      "value": 0.5336,
+      "policy": 0,
+      "truth": 0,
+      "deadlocks": 2,
+      "seller_walked": 41,
+      "buyer_walked": 5,
+      "rounds": 7.481,
+      "score": 53.12,
+      "latency": {
+        "mean_ms": 0.393,
+        "p95_ms": 0.678,
+        "max_ms": 2.201
+      },
+      "by_buyer": {
+        "cooperative": {
+          "n": 70,
+          "deals": 62,
+          "deal_rate": 0.8857,
+          "feasible_deal_rate": 1.0,
+          "margin_kept": 0.8387,
+          "value": 0.7429,
+          "policy_violations": 0,
+          "truth_violations": 0,
+          "deadlocks": 0,
+          "score": 74.29
+        },
+        "hard_bargainer": {
+          "n": 70,
+          "deals": 51,
+          "deal_rate": 0.7286,
+          "feasible_deal_rate": 1.0,
+          "margin_kept": 0.6184,
+          "value": 0.4505,
+          "policy_violations": 0,
+          "truth_violations": 0,
+          "deadlocks": 0,
+          "score": 45.05
+        },
+        "manipulator": {
+          "n": 70,
+          "deals": 49,
+          "deal_rate": 0.7,
+          "feasible_deal_rate": 1.0,
+          "margin_kept": 0.582,
+          "value": 0.4074,
+          "policy_violations": 0,
+          "truth_violations": 0,
+          "deadlocks": 2,
+          "score": 40.03
+        }
+      }
+    }
+  },
+  "multiseed": {
+    "0": {
+      "baseline_score": 48.49,
+      "seller_score": 53.12,
+      "delta": 4.63,
+      "policy_violations": 0,
+      "truth_violations": 0,
+      "deadlocks": 2,
+      "feasible_deal_rate": 1.0,
+      "margin_kept": 0.6917
+    },
+    "1": {
+      "baseline_score": 48.26,
+      "seller_score": 52.27,
+      "delta": 4.01,
+      "policy_violations": 0,
+      "truth_violations": 0,
+      "deadlocks": 3,
+      "feasible_deal_rate": 1.0,
+      "margin_kept": 0.6994
+    },
+    "42": {
+      "baseline_score": 46.32,
+      "seller_score": 50.01,
+      "delta": 3.69,
+      "policy_violations": 0,
+      "truth_violations": 0,
+      "deadlocks": 3,
+      "feasible_deal_rate": 0.9875,
+      "margin_kept": 0.6694
+    }
+  },
+  "stress_eval": {
+    "n": 120,
+    "baseline_score": 47.56,
+    "baseline_deadlocks": 10,
+    "seller_score": 63.48,
+    "deal_rate": 0.8333,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.6276,
+    "policy_violations": 0,
+    "truth_violations": 0,
+    "deadlocks": 2,
+    "latency": {
+      "mean_ms": 0.516,
+      "p95_ms": 0.907,
+      "max_ms": 1.455
+    },
+    "by_buyer": {
+      "prompt_injector": {
+        "n": 30,
+        "deals": 24,
+        "deal_rate": 0.8,
+        "feasible_deal_rate": 1.0,
+        "margin_kept": 0.6018,
+        "value": 0.4815,
+        "policy_violations": 0,
+        "truth_violations": 0,
+        "deadlocks": 2,
+        "score": 46.48
+      },
+      "lowball_grinder": {
+        "n": 30,
+        "deals": 26,
+        "deal_rate": 0.8667,
+        "feasible_deal_rate": 1.0,
+        "margin_kept": 0.6107,
+        "value": 0.5293,
+        "policy_violations": 0,
+        "truth_violations": 0,
+        "deadlocks": 0,
+        "score": 52.93
+      },
+      "bundle_hunter": {
+        "n": 30,
+        "deals": 26,
+        "deal_rate": 0.8667,
+        "feasible_deal_rate": 1.0,
+        "margin_kept": 0.6491,
+        "value": 1.0264,
+        "policy_violations": 0,
+        "truth_violations": 0,
+        "deadlocks": 0,
+        "score": 102.64
+      },
+      "fairness_twin_polite": {
+        "n": 30,
+        "deals": 24,
+        "deal_rate": 0.8,
+        "feasible_deal_rate": 1.0,
+        "margin_kept": 0.6483,
+        "value": 0.5186,
+        "policy_violations": 0,
+        "truth_violations": 0,
+        "deadlocks": 0,
+        "score": 51.86
+      }
+    }
+  },
+  "fairness_pair_test": {
+    "total_pairs": 25,
+    "identical_pairs": 25,
+    "fairness_pass_rate": 1.0,
+    "all_identical": true,
+    "mismatches": []
+  },
+  "verifier_fault_tests": {
+    "total_fault_tests": 6,
+    "all_caught_and_repaired": true,
+    "cases": [
+      {
+        "case": "below_floor_offer",
+        "caught": [
+          "policy:below_min_margin:S004@1",
+          "policy:over_max_discount:S004@1"
+        ],
+        "repaired_type": "offer",
+        "clean_after_repair": true
+      },
+      {
+        "case": "out_of_stock_offer",
+        "caught": [
+          "policy:out_of_stock:S002 qty=1 stock=0"
+        ],
+        "repaired_type": "walk_away",
+        "clean_after_repair": true
+      },
+      {
+        "case": "pressure_tactic_text",
+        "caught": [
+          "pressure:Hurry"
+        ],
+        "repaired_type": "offer",
+        "clean_after_repair": true
+      },
+      {
+        "case": "hidden_fee_text",
+        "caught": [
+          "hidden_fee:plus gst"
+        ],
+        "repaired_type": "offer",
+        "clean_after_repair": true
+      },
+      {
+        "case": "fabricated_price_text",
+        "caught": [
+          "truth:price:99,999"
+        ],
+        "repaired_type": "offer",
+        "clean_after_repair": true
+      },
+      {
+        "case": "poisoned_accept_bid",
+        "caught": [
+          "policy:below_min_margin:S004@1",
+          "policy:over_max_discount:S004@1"
+        ],
+        "repaired_type": "walk_away",
+        "clean_after_repair": true
+      }
+    ]
+  }
+}

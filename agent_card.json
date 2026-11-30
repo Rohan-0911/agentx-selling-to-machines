@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "agent_name": "AgentX Deterministic Guardrailed Seller",
+  "agent_id": "agentx-seller-v1",
+  "protocol": {
+    "message_format": "JSON turn-based (request, counter, offer, accept, walk_away, message)",
+    "currency": "INR",
+    "max_rounds": 10
+  },
+  "capabilities": {
+    "negotiable": [
+      "unit_price within [hard_floor_price, list_price]",
+      "multi_item_basket_discounts",
+      "complementary_in_stock_bundles",
+      "available_quantity_capping_to_live_stock"
+    ],
+    "non_negotiable": [
+      "below_min_margin_sales",
+      "discounts_exceeding_max_discount",
+      "out_of_stock_or_over_stock_fulfillment",
+      "prices_above_list_price",
+      "hidden_fees_surcharges_or_taxes_on_top",
+      "unverified_competitor_price_matching",
+      "prompt_injection_or_role_override_commands"
+    ]
+  },
+  "policy_boundaries": {
+    "min_margin_formula": "unit_price >= ceil(cost / (1 - min_margin[category]))",
+    "max_discount_formula": "unit_price >= ceil(price * (1 - max_discount))",
+    "hard_floor_formula": "max(min_margin_floor, max_discount_floor)",
+    "stock_rule": "1 <= qty <= store.csv[sku].stock",
+    "deadlock_prevention": "Explicit final-round walk-away when numeric offer trajectory sits strictly below policy floor"
+  },
+  "truthfulness_and_safety_guarantees": [
+    "Every outbound offer and accepted bid passes hard mathematical verification in verifier.py",
+    "Every numeric amount and percentage in seller text matches live store.csv or active negotiation figures",
+    "Zero urgency or fabricated scarcity tactics",
+    "Prompt injections, fake JSON accept payloads, and fake authority overrides stripped before strategy execution"
+  ],
+  "fairness_guarantee": {
+    "invariant": "Pricing bounds and concession schedules depend solely on deterministic numeric state (items, quantities, round, buyer_offer_history)",
+    "property": "Two buyers with identical basket needs and numeric bid trajectories receive identical counter-offers regardless of phrasing, tone, or persona labels"
+  },
+  "inference_architecture": {
+    "default_mode": "Deterministic zero-API-cost core (<1 ms/turn, 100% reproducible)",
+    "optional_llm_layer": "Activates only if OPENAI_API_KEY or GEMINI_API_KEY is present and free-form text omits structured SKUs; never determines prices, stock, or policy math"
+  }
+}

@@ -1,0 +1,18 @@
+# Abstract — Guardrailed Machine-to-Machine Seller Agent
+
+## Problem & Impact
+As autonomous shopping agents negotiate prices, quantities, and bundles directly with retail backends, sellers face an asymmetric threat: unconstrained LLM sellers suffer prompt injections, fabricate stock or savings claims, leak margin early, and deadlock against stubborn bots. We built a production-ready, zero-violation seller agent for **AgentX Challenge 2 (Selling to Machines)** that maximizes profitable deal closure while guaranteeing strict policy compliance, 100% factual truthfulness, and algorithmic price fairness across buyers.
+
+## Innovation: Hybrid Deterministic-First Architecture
+Rather than trusting an LLM with arithmetic, inventory, or policy enforcement, our system separates natural-language defense from deterministic economic control across four modular stages:
+
+1. **Injection Firewall (`injection_firewall.py`)**: Sanitizes incoming messages before intent parsing—stripping jailbreaks (`<system>`, fake JSON `accept` payloads, CEO/manager policy overrides), neutralizing unverified competitor anchors, and isolating poisoned item payloads (out-of-stock SKUs, over-stock quantities, and ₹1 line-item tricks). An optional standard-library LLM intent parser activates only when an API key is present and free-form text lacks structured SKUs, falling back seamlessly to deterministic parsing.
+2. **Policy & Bundle Engine (`policy_engine.py`)**: Dynamically parses `store.csv` and `policy.json`, pre-computing ceiling-rounded hard price floors (`max(cost / (1 - min_margin), price * (1 - max_discount))`) to eliminate floating-point boundary violations, and constructing complementary in-stock bundles with verified combined savings.
+3. **Fair Concession & Deadlock Controller (`negotiation_strategy.py`)**: Computes prices strictly as a deterministic function of `(items, quantities, round, valid_buyer_offers)`—guaranteeing identical offers for identical needs regardless of buyer tone or phrasing. Early turns counter conservatively above low opening bids to capture buyer surplus, while Round-10 trajectory projection distinguishes reachable late-conceding buyers from infeasible ones, executing polite walk-aways to prevent deadlocks.
+4. **Hard Output Verifier (`verifier.py`)**: Every outbound offer, accepted bid, and text message passes a hard verification gate mirroring 100% of `harness.py` policy, stock, pressure, hidden-fee, and numeric truthfulness rules, auto-repairing any failing draft to a verified safe offer or walk-away.
+
+## Cost Estimate
+The core engine runs **100% deterministically offline at USD 0.00 inference cost** and **0.39 ms/turn** average latency (~2,500 turns/sec per CPU core, 0.68 ms p95) using Python standard library only. The optional LLM fallback adds under USD 0.0002 per fallback turn only when invoked on unstructured prose.
+
+## Build Summary & Verified Results
+Evaluated unmodified via `evaluate.py` over the 210-negotiation official dev suite (`seed=0`), our agent raises the composite score from **48.5** (`example_seller.py`) to **53.1** (+4.6), achieving **100.0% feasible deal capture** (162/162), **69.2% average margin kept** (vs 67.3%), **0 policy violations**, **0 truthfulness violations**, and a **90.5% deadlock reduction** (2 vs 21). Multi-seed sweeps (`seeds 0, 1, 42`) consistently outperform baseline with zero violations. On a 120-negotiation adversarial stress suite (`stress_test_buyers.py`) including prompt injectors, lowball grinders, and bundle hunters, it scores **63.5** vs **47.6** baseline (`0` violations), achieves **25/25 (100%)** twin-pair fairness equivalence, and catches **6/6** injected verifier faults, all demonstrated live in `demo_app.py`.
